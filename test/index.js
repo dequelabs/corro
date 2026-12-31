@@ -518,6 +518,22 @@ describe('Corro', function () {
       assert.isOk(result.errors.field);
     });
 
+    it('should keep field paths independent of root errors', function () {
+      var result = new Corro().validate({
+        conform: [{
+          func: function (body) { return !body.thing1 !== !body.thing2; },
+          message: 'specify either thing1 or thing2'
+        }],
+        status: {required: true, notEmpty: true},
+        items: {values: {name: {required: true}}}
+      }, {status: '', items: [{}]});
+
+      assert.sameMembers(Object.keys(result.errors), ['*', 'status', 'items.0.name']);
+      assert.equal(result.errors['*'][0].rule, 'conform');
+      assert.equal(result.errors.status[0].rule, 'notEmpty');
+      assert.equal(result.errors['items.0.name'][0].rule, 'required');
+    });
+
     it('should run the example and fail', function () {
       var corro = new Corro();
       var results = corro.validate({

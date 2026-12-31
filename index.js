@@ -68,9 +68,9 @@ Corro.prototype.evaluateObject = function (ctx, schema, val, name) {
 
         var formatStr = len > 1 ? '{}-{}' : '{}';
 
-        name = name || '*';   // nicer than "undefined" as a key for results on the root context
+        var errorKey = name || '*';   // only root errors use the wildcard key
 
-        result[name] = (result[name] || []).concat(res.result.map(function (r, idx) {
+        result[errorKey] = (result[errorKey] || []).concat(res.result.map(function (r, idx) {
           res.rule = format(formatStr, key, idx);
           res.result = r;
 
